@@ -1,3 +1,3 @@
 module
 
-public import LeanQuantumSpeedLimitDerivation.FreeOrbit
+public import LeanQuantumSpeedLimitDerivation.Resonance

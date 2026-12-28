@@ -29,3 +29,15 @@ run_cmd do
 #print axioms C19SpeedLimit.centered_mandelstam_tamm
 #print axioms C19SpeedLimit.free_first_saturating_tick
 #print axioms C19SpeedLimit.occupied_first_saturating_tick
+
+#check C19SpeedLimit.synthesis_parseval
+#check C19SpeedLimit.synthesis_surjective
+#check C19SpeedLimit.packet_native_step
+#check C19SpeedLimit.transverse_native_inactive_zero
+
+#print axioms C19SpeedLimit.no_native_orthogonality_before_four
+#print axioms C19SpeedLimit.four_tick_native_witness
+#print axioms C19SpeedLimit.native_packet_angle
+#print axioms C19SpeedLimit.mandelstam_tamm_survival
+#print axioms C19SpeedLimit.fixed_tick_pair_zero_iff
+#print axioms C19SpeedLimit.reduced_fraction_ticks

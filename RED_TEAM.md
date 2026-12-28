@@ -23,11 +23,45 @@
   chain and studies its tightness on chains and cubes. The result here
   concerns first zero overlap for the C19 centered recurrence and matches
   site-level C19 state components. [Physlib comparison](https://github.com/leanprover-community/physlib/blob/f79323bc21514ec27a5cb6aaebcf93b1109a7286/PhyslibAlpha/CondensedMatter/TightBindingChain/Current/MandelstamTamm.lean).
-- Port fit. LeanPool's official base `a879220b5004d95aebe041948b493dca9e623472`
-  already includes the Core `OperationalOrbit` bridge. A downstream port
-  can use that import without adding another copy of the native action.
-  The project has 689 lines of imported Lean source and is under LeanPool's
-  ordinary 1,000-line bar. Its argument for
-  an exception would be exact native realization and first-tick sharpness.
-  No LeanPool port, precheck, or upstream submission was run for this
-  assessment. [Current submission rules](https://github.com/LeanPool/lean-pool/blob/a879220b5004d95aebe041948b493dca9e623472/CONTRIBUTING.md).
+## Expanded periodic proof
+
+- Coverage. The Fourier characters form a basis for each transverse component.
+  Parseval derives the lattice-averaged overlap from the actual components.
+  The centered recurrence is the one-step derivative of the full native action
+  update about the axial equilibrium. The exact launch update keeps the
+  inactive matter component zero. The regulator is present in the update and
+  has zero first variation for the prepared transverse perturbations.
+- Sharpness. The C19 symbol is between 0 and 64 and attains both bounds on
+  the period-four lattice. At every positive step strictly stable over the
+  full free band, all phases accumulated through tick three lie inside an
+  open semicircle after a common phase rotation. The normalized overlap has
+  positive real part in that frame. The endpoint gap brackets the four-tick
+  target and supplies an interior step. Parseval and the two endpoint weights
+  identify the variance in the equality theorem with that of the actual
+  endpoint packet. The singular double-root stability endpoint is used only
+  for bracketing, and the existence statement gives a native coordinate step.
+- Fixed steps. The exact phase condition and equal-weight requirement are
+  necessary and sufficient for zero overlap of a pair. The reduced-fraction
+  result identifies eligible ticks without a search. The imbalance bound
+  quantifies the residual survival amplitude even at the best relative phase.
+- Finite angles. A quadratic lower support for cosine at any angle in the
+  first quadrant supplies the full projective-angle bound, including the
+  zero-overlap endpoint and degenerate frequency spread. The same native
+  overlap is used in the general theorem and the witness.
+- Scope. Four ticks is a global minimum in the chosen positive-frequency
+  periodic free transverse sector across stable step choices. It is a tick
+  count, with coordinate time and spectral phase variance fixed by this
+  formulation. The full nonlinear action has the separately proved
+  finite-amplitude 128-tick witness, with χ phase evolving. No numerical
+  trajectory was replayed.
+
+## LeanPool
+
+The downstream draft uses the existing LeanPool C19 geometry, action and
+Fourier imports. The accepted C19Core production files are outside its diff.
+The original 689 imported lines were below LeanPool's normal 1,000-line
+submission threshold. The expanded branch has 1,890 imported Lean lines, a net gain of 1,201.
+That count excludes the owner audit, port scaffolding and all dependency
+source. The owner build and complete declaration audit passed using only
+Lean's three standard axioms.
+[Submission rules](https://github.com/LeanPool/lean-pool/blob/main/CONTRIBUTING.md).
