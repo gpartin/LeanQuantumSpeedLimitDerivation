@@ -1,0 +1,63 @@
+# Mandelstam–Tamm from the centered C19 update
+
+This project proves the orthogonalization form of Mandelstam–Tamm for
+normalized finite positive-phase modal states of the centered update:
+
+```text
+elapsed native time × spectral frequency standard deviation ≥ π/2
+```
+
+The frequency of a mode with squared rate K and step h is obtained from the
+C19Core characteristic root. Its phase per tick is
+`arccos(1 - h² K / 2)` on the principal branch, and its frequency is that
+angle divided by h. No continuum-time phase law or Hamiltonian is assumed for
+the exact tick dynamics. Orthogonality means zero normalized complex matter
+overlap with the initial layer.
+
+Lean proves that two equally weighted modes first reach exactly zero overlap
+at tick 128 for an analytically selected stable h in (0, 1/18). The spatial
+profiles are the uniform mode and one axis character on a 4×4×4 periodic
+lattice, in orthogonal native matter components. The free tangent has squared
+rates 361 and 385. Lean differentiates the actual simultaneous C19Core Ψ–χ
+update and verifies the next tangent layer in both fields.
+
+A separate witness uses the full nonlinear centered update. The same spatial
+profiles at finite amplitude give squared matter rates 362 and 386 and a
+reciprocally loaded χ squared rate of 373/361. χ evolves freely. The proof
+selects an admissible timestep for this orbit separately. At that step the
+matter overlap first vanishes at tick 128 and again attains the bound.
+
+In each witness the two modal phases differ by exactly π on the specified
+tick. At a prescribed timestep, orthogonality instead requires an odd
+half-turn of relative phase to land on a tick. There is no guarantee it does.
+The proved standard deviation uses the branch-selected frequency generator
+and the normalized matter-mode weights. Identifying it with the nonlinear
+native energy, a laboratory detector, or an operational clock is outside the
+formal result.
+
+## Main declarations
+
+| Declaration | Result |
+| --- | --- |
+| `C19SpeedLimit.mandelstam_tamm` | Finite-mode orthogonalization inequality |
+| `C19SpeedLimit.centered_mandelstam_tamm` | The bound for exact centered characteristic roots and integer ticks |
+| `C19SpeedLimit.twoMode_overlap_zero_iff` | Two-mode relative-phase criterion |
+| `C19SpeedLimit.free_first_saturating_tick` | Native free tangent and first-tick equality witness |
+| `C19SpeedLimit.occupied_first_saturating_tick` | Full coupled native orbit and first-tick equality witness |
+
+## Verify
+
+Lean and Mathlib use the C19Workspace toolchain. C19Core is pinned at
+`c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7`.
+
+```sh
+lake exe cache get
+python verify.py
+```
+
+The verifier builds all owner modules and audits every imported owner declaration
+for unsafe code and axioms outside Lean's standard three. [Proof design and provenance](PROOF_DESIGN.md).
+
+The orthogonalization bound is due to Leonid Mandelstam and Igor Tamm.
+For its conventional formulation and historical attribution, see Sebastian
+Deffner and Steve Campbell, [Quantum speed limits: from Heisenberg’s uncertainty principle to optimal quantum control](https://doi.org/10.1088/1751-8121/aa86c6).
