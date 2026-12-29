@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array}
+\usepackage{xcolor,hyperref}
+\definecolor{labblue}{HTML}{214761}
+\definecolor{labteal}{HTML}{2D6F73}
+\hypersetup{colorlinks=true,linkcolor=labblue,citecolor=labteal,urlcolor=labteal,pdftitle={The Sharp Four-Tick Mandelstam-Tamm Limit on a Periodic C19 Lattice},pdfauthor={Greg D. Partin}}
+\setlength{\emergencystretch}{4em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\title{\bfseries The Sharp Four-Tick Mandelstam--Tamm Limit on a Periodic C19 Lattice\\[0.4em]
+\large A source-linked Lean 4 formalization of frequency variance and native overlap}
+\author{Greg D. Partin\\\small Emergent Physics Lab, Los Angeles, California, USA\\
+\small \href{https://orcid.org/0009-0004-0327-6528}{ORCID 0009-0004-0327-6528}}
+\date{December 28, 2026 \quad Version 1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+We formalize a sharp integer-tick orthogonalization limit for
+positive-frequency free transverse tangent packets of a reciprocal two-field
+C19 lattice. Differentiation of the centered native update about an axial
+uniform equilibrium gives the transverse recurrence, and periodic Fourier
+Parseval identifies the normalized spectral overlap with the lattice-averaged
+matter overlap. Under the strict full-band stability condition
+$h>0$, $425h^2<4$, no normalized packet reaches zero overlap through tick
+three. An equal-weight spectral-edge pair on a period-four torus attains
+zero overlap at tick four at an analytically selected interior stable
+step, saturating the Mandelstam--Tamm frequency-variance bound. The proof
+establishes the angle inequality at every tick, a survival-amplitude
+bound in its first-quadrant range, and a fixed-step two-mode resonance
+criterion. A separate exact finite-amplitude reciprocal history admits
+a first zero at tick 128 at its own selected step, with the regulator
+field evolving under the native update. Four ticks is a minimum over
+admissible steps in the specified free sector, not a universal
+physical time limit or an arbitrary nonlinear Hamiltonian theorem.
+Exact owner source and accepted LeanPool port are linked.
+\end{abstract}
+\noindent\textbf{Keywords:} Lean 4; formal verification; C19 lattice;
+Mandelstam--Tamm; orthogonalization; discrete dynamics; periodic Fourier analysis.
+\section{Question and claim boundary}
+The conventional Mandelstam--Tamm speed limit \cite{mt,deffner}
+relates the angle between a state and its evolved state to the
+dispersion of its generator. Conventionally, orthogonalization time
+is expressed using energy uncertainty and $\hbar$. Here the question is
+whether an analogous inequality and a sharp first integer step arise
+from a specific native lattice update without importing a continuum-time
+phase law. The result is a derivation and saturation certificate for this
+discrete model, not a new discovery of the classical inequality. A related
+Lean formalization for a tight-binding energy-current inequality is
+credited in \cite{physlib}; its theorem has a different statement and model.
+\section{Native recurrence and periodic spectrum}
+At each cubic-lattice site $i$, two fields $\Psi_i,\chi_i\in\C^3$ evolve
+from successive complete layers. The stencil has six face neighbors
+of weight 2 and twelve edge neighbors of weight 1, plus the center,
+which cancels in differences. Define
+\[
+(L f)_i=\sum_v w_v(f_i-f_{i+v}),\quad
+W_i=\chi_i\times\Psi_i,\quad G_i=(LW)_i,\quad H_i=(L\chi)_i .
+\]
+The shared action uses $\chi_0=19$, equal kinetic weights, and the
+same reciprocal force terms as C19Core \cite{core}. Writing
+$\rho_\Psi=|\Psi|^2$, $\rho_\chi=|\chi|^2$, its native
+accelerations in the directed-bond convention are
+\begin{align*}
+ A_{\Psi,i}&=-(\rho_{\Psi,i}+\rho_{\chi,i})\Psi_i
+  -\frac{2}{19^2}G_i\times\overline{\chi_i},\\
+ A_{\chi,i}&=-\left[\rho_{\Psi,i}
+  +\frac{3(\rho_{\chi,i}-361)^5}{19^8}\right]\chi_i
+  -\frac{2}{19^2}\overline{\Psi_i}\times G_i-2H_i .
+\end{align*}
+The exact step for either field $q$ is
+$q_{n+2}=2q_{n+1}-q_n+h^2 A(q_{n+1})$.
+The proof differentiates the simultaneous update at
+$\Psi=0,\chi=(19,0,0)$ along transverse matter data on both committed
+layers. The two transverse matter components satisfy
+\[
+ u_{n+2}=(2-h^2(361+2L))u_{n+1}-u_n.
+\]
+All first derivatives of the regulator field vanish there because
+the prepared perturbation contributes to that row at quadratic order.
+The inactive matter component stays zero in the exact launch step.
+These facts are checked by \texttt{transverse\_native\_step} and associated
+update lemmas.
+For cubic period $N>0$, Fourier synthesis on the torus separates the
+transverse components. The squared rate for momentum $k$ is
+$K(k)=361+\lambda(k)$, where
+\[
+\lambda(k)=48-8(x+y+z+xy+xz+yz),\quad
+(x,y,z)=(\cos k_1,\cos k_2,\cos k_3).
+\]
+Lean checks $0\leq\lambda\leq64$ directly from the stencil. Both bounds
+are attained for $N=4$: the uniform mode and edge checkerboard
+$k=(\pi,\pi,0)$. The free rate band is $[361,425]$.
+The full-band condition $425 h^2<4$ ensures unit roots strictly
+away from the double-root stability endpoint.
+\section{Exact phase and the variance bound}
+For a rate $K$ and positive step $h$, the positive-imaginary unit root
+of the centered recurrence has angle and frequency
+\[
+ \theta_h(K)=\arccos(1-h^2K/2),\qquad
+ \omega_h(K)=\theta_h(K)/h.
+\]
+This is the actual characteristic root, not a continuous-time
+approximation $e^{\ii h\sqrt K}$. Let $a_j\in\C$ be finite modal
+amplitudes, including the transverse component label, and set
+$p_j=|a_j|^2$, $\sum_j p_j=1$. At tick $n$, Parseval gives
+\[
+ C(n)=\frac{1}{N^3}\sum_{i,s}\overline{u_{0,s}(i)}u_{n,s}(i)
+     =\sum_j p_j e^{\ii n\theta_h(K_j)} .
+\]
+Define the mean frequency and variance by
+\[
+ \bar\omega=\sum_j p_j\omega_h(K_j),\qquad
+ \sigma_\omega^2=\sum_j p_j(\omega_h(K_j)-\bar\omega)^2.
+\]
+For elapsed coordinate time $t=nh$, Lean proves
+$\arccos|C(n)|\leq t\sigma_\omega$.
+The finite-mode proof uses a quadratic lower support for cosine on
+the first-quadrant angular parameter and the centered frequency
+distribution. If $t\sigma_\omega\leq\pi/2$, it implies
+$|C(n)|\geq\cos(t\sigma_\omega)$. Thus a zero overlap requires
+$t\sigma_\omega\geq\pi/2$. This is a frequency-variance certificate for
+the selected branch; identifying it with a nonlinear energy variance
+is outside scope.
+\section{The sharp four-tick statement}
+Let $\theta_-=\theta_h(361)$ and $\theta_+=\theta_h(425)$.
+The strict stability interval implies
+$\theta_+-\theta_-<\pi/3$. For $n\leq3$, rotate all mode phases by
+the negative midpoint $-n(\theta_-+\theta_+)/2$. Every rotated phase
+then satisfies
+\[
+ |n(\theta_h(K_j)-(\theta_-+\theta_+)/2)|<\pi/2 .
+\]
+All contributing cosine terms are strictly positive. The nonnegative
+weights sum to one, so the complex sum has positive real part after
+that common rotation. It cannot be zero.
+As $h\downarrow0$ the spectral-edge gap tends to zero, while at the
+upper limit $h=2/\sqrt{425}$ it exceeds $\pi/4$. The endpoint is used
+only for bracketing. Continuity gives a positive step strictly inside
+the stability region where $\theta_+-\theta_-=\pi/4$.
+Equal amplitudes on the uniform and checkerboard modes on the period-four
+grid in separate transverse components yield
+$C(n)=\tfrac12(e^{\ii n\theta_-}+e^{\ii n\theta_+})$.
+At $n=4$ the phases differ by exactly $\pi$, so $C(4)=0$.
+Their standard deviation is $\sigma_\omega=(\theta_+-\theta_-)/(2h)$,
+hence $4h\sigma_\omega=\pi/2$. The lower bound excludes earlier ticks,
+making four the sharp minimum in tick count over the permitted step
+sizes in this free sector.
+\section{Resonance and a distinct nonlinear witness}
+At a fixed step, two modal weights $p,1-p$, with $0\leq p\leq1$,
+yield
+\[
+ |C(n)|^2=(2p-1)^2+2p(1-p)(1+\cos(n\Delta\theta)).
+\]
+The survival amplitude is at least $|2p-1|$, and zero is equivalent
+to $p=1/2$ and $n\Delta\theta=(2m+1)\pi$ for some integer $m$.
+For a reduced nonnegative rational gap ratio
+$\Delta\theta/\pi=a/b$, $b>0$, eligible ticks are $n=bq$
+with $qa$ odd. If $a$ is odd, the first is $b$. A prescribed stable
+step need not satisfy this resonance condition.
+An independent exact finite-amplitude witness occupies two matter
+components with intensity $1/2$ each on a period-four lattice, using
+the uniform and axis-wave profiles. Its squared matter rates are 362
+and 386 and the regulator squared rate is $373/361$. The full coupled
+centered action advances both fields at every layer, retaining the
+regulator phase. At a separately selected $h\in(0,1/18)$ the matter
+overlap vanishes for the first time at tick 128 with equality in its
+own modal frequency-variance bound. The free axis-wave witness uses
+rates 361 and 385 and also first saturates at tick 128 at its own step.
+Neither witness is a minimization over steps for the nonlinear system.
+\section{Machine-checked scope and reproduction}
+\begingroup\small
+\begin{tabular}{@{}p{0.57\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Declaration in \texttt{C19SpeedLimit} & Role \\
+\midrule
+\texttt{transverse\_native\_step} & Exact native derivative \\
+\texttt{packet\_native\_overlap} & Periodic Parseval readout \\
+\texttt{native\_packet\_angle} & Angle inequality \\
+\texttt{no\_native\_orthogonality\_before\_four} & Sharp lower bound \\
+\texttt{four\_tick\_native\_witness} & Attained stable equality \\
+\texttt{fixed\_tick\_pair\_zero\_iff} & Two-mode zero criterion \\
+\texttt{occupied\_first\_saturating\_tick} & Exact occupied orbit \\
+\bottomrule
+\end{tabular}\endgroup
+\par
+The exact owner source is
+\href{https://github.com/gpartin/LeanQuantumSpeedLimitDerivation/tree/b1d48f215dc5f649bb2c41dc993bbb6c33948c09}{b1d48f215dc5f649bb2c41dc993bbb6c33948c09},
+with C19Core pinned at
+\href{https://github.com/gpartin/C19Core/tree/c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7}{c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7}.
+Run \texttt{lake exe cache get} and \texttt{python verify.py} from
+the pinned owner source in a compatible environment.
+The verified downstream port is
+\href{https://github.com/LeanPool/lean-pool/pull/1736}{LeanPool PR \#1736},
+merged as
+\href{https://github.com/LeanPool/lean-pool/tree/354079e0995d4aee528b0df0e7598dcd9c2ecc71/LeanPool/C19QuantumSpeedLimit}{354079e0995d4aee528b0df0e7598dcd9c2ecc71}.
+No numerical simulation is needed for the formal statements.
+\par
+\textbf{Limitations.} No universal speed bound for arbitrary
+initial data, nonperiodic packets, interacting or nonlinear matter,
+laboratory detection frequencies, operational clock calibration,
+physical energy variance or empirical validity is claimed. Four ticks
+does not specify an SI time scale and requires the stated stability
+and positive-frequency preparation.
+\par
+\textbf{Availability, disclosure and license.} The owner Lean source
+retains MIT. This manuscript is CC BY-NC-ND 4.0. Research and proof
+direction are by Greg D. Partin. AI-assisted drafting and formalization
+used ChatGPT/Codex; exact model versions were not recorded. Lean
+verification establishes model consequences, not physical validation.
+\begin{thebibliography}{9}
+\bibitem{mt} L. Mandelstam and I. Tamm, The uncertainty relation between
+energy and time in non-relativistic quantum mechanics, J. Phys. (USSR)
+9 (1945), 249--254.
+\bibitem{deffner} S. Deffner and S. Campbell,
+Quantum speed limits: from Heisenberg's uncertainty principle to optimal
+quantum control, J. Phys. A 50 (2017), 453001.
+\href{https://doi.org/10.1088/1751-8121/aa86c6}{doi:10.1088/1751-8121/aa86c6}.
+\bibitem{physlib} E. Nava-Hernandez, Physlib Lean formalization,
+\href{https://github.com/leanprover-community/physlib/blob/f79323bc21514ec27a5cb6aaebcf93b1109a7286/PhyslibAlpha/CondensedMatter/TightBindingChain/Current/MandelstamTamm.lean}{Mandelstam--Tamm tight-binding chain development}, pinned source.
+\bibitem{core} G. D. Partin, C19Core: Variational Dynamics,
+Conservation, and Controlled Long-Wave Approximation for a Reciprocal
+Two-Field Lattice, v1.1 (2026).
+\href{https://doi.org/10.5281/zenodo.25694933}{doi:10.5281/zenodo.25694933}.
+\end{thebibliography}
+\end{document}

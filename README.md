@@ -72,6 +72,12 @@ phase-gap/π ratio with odd numerator, the first hit is its denominator.
 | `C19SpeedLimit.native_packet_angle` | Full Mandelstam–Tamm angle bound on each tick |
 | `C19SpeedLimit.fixed_tick_pair_zero_iff`, `reduced_fraction_ticks` | Fixed-step zero-overlap and resonance law |
 
+## Research paper
+
+Greg D. Partin (2026), *The Sharp Four-Tick Mandelstam-Tamm Limit on a Periodic C19 Lattice: A source-linked Lean 4 formalization of frequency variance and native overlap*, version 1.0. [Published DOI](https://doi.org/10.5281/zenodo.25738000) | [Concept DOI](https://doi.org/10.5281/zenodo.25737999) | [PDF](paper/QuantumSpeedLimit-v1.pdf) | [LaTeX](paper/QuantumSpeedLimit-v1.tex) | [Research paper information](paper/README.md).
+
+The sharp periodic formalization was accepted in [LeanPool PR #1736](https://github.com/LeanPool/lean-pool/pull/1736) and the [exact verified owner revision](https://github.com/gpartin/LeanQuantumSpeedLimitDerivation/tree/b1d48f215dc5f649bb2c41dc993bbb6c33948c09) synchronized to main in [PR #1](https://github.com/gpartin/LeanQuantumSpeedLimitDerivation/pull/1). A normalized positive-frequency periodic free transverse tangent packet under h > 0 and 425 h² < 4 cannot have zero native spatial matter overlap at ticks 0–3. A balanced spectral-edge pair first reaches zero at tick four for an analytically selected stable step, attaining its frequency-variance bound. The separate exact finite-amplitude witness evolves both fields and saturates at tick 128 at its own selected step. Four ticks is a minimum over admissible steps in the stated free sector, not an SI time scale, operational measurement, arbitrary nonlinear energy bound, or empirical validation. The manuscript is CC BY-NC-ND 4.0, separate from the MIT Lean source.
+
 ## Verify
 
 Lean and Mathlib use the C19Workspace toolchain. C19Core is pinned at
