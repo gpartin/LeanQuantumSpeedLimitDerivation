@@ -94,3 +94,5 @@ for unsafe code and axioms outside Lean's standard three. [Proof design and prov
 The orthogonalization bound is due to Leonid Mandelstam and Igor Tamm.
 For its conventional formulation and historical attribution, see Sebastian
 Deffner and Steve Campbell, [Quantum speed limits: from Heisenberg’s uncertainty principle to optimal quantum control](https://doi.org/10.1088/1751-8121/aa86c6).
+
+> [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
