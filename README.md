@@ -35,6 +35,29 @@ and the normalized matter-mode weights. Identifying it with the nonlinear
 native energy, a laboratory detector, or an operational clock is outside the
 formal result.
 
+## Sharp periodic result
+
+The periodic Fourier synthesis covers both transverse matter components for
+every finite cubic period. Parseval identifies the modal overlap with the
+sum of the two lattice-averaged matter overlaps. The exact centered action
+step supplies the free recurrence by differentiation along the uniform
+axial χ equilibrium. Its χ derivative vanishes in this sector, and the
+inactive matter component stays zero in the exact launch update.
+
+The squared free matter rates range from 361 to 425. Both endpoints occur on
+the period-four torus. For any positive step with `425 h² < 4`, and any
+normalized positive-frequency periodic transverse packet, zero overlap is
+impossible before tick four. A balanced uniform/checkerboard pair reaches
+zero at tick four for a step strictly inside that stability interval and
+attains Mandelstam–Tamm with its own native-overlap modal variance. This is a
+minimum in tick count over permitted step sizes. The earlier 128-tick
+witnesses still apply at their separately selected steps.
+
+The project also bounds the projective angle at every native tick and
+characterizes the loss of cancellation from two-mode imbalance. At a fixed
+step, an equally weighted pair needs an odd half-turn; for a reduced
+phase-gap/π ratio with odd numerator, the first hit is its denominator.
+
 ## Main declarations
 
 | Declaration | Result |
@@ -44,6 +67,10 @@ formal result.
 | `C19SpeedLimit.twoMode_overlap_zero_iff` | Two-mode relative-phase criterion |
 | `C19SpeedLimit.free_first_saturating_tick` | Native free tangent and first-tick equality witness |
 | `C19SpeedLimit.occupied_first_saturating_tick` | Full coupled native orbit and first-tick equality witness |
+| `C19SpeedLimit.packet_native_step`, `packet_native_overlap` | Native periodic tangent and physical-space Parseval readout |
+| `C19SpeedLimit.no_native_orthogonality_before_four`, `four_tick_native_witness` | Exact minimum tick count on the stable free branch |
+| `C19SpeedLimit.native_packet_angle` | Full Mandelstam–Tamm angle bound on each tick |
+| `C19SpeedLimit.fixed_tick_pair_zero_iff`, `reduced_fraction_ticks` | Fixed-step zero-overlap and resonance law |
 
 ## Verify
 
