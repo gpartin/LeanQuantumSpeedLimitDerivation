@@ -59,7 +59,7 @@ private theorem centered_tangent_norm_sq (a : ι → ℂ) (ω : ι → ℝ) :
   apply Finset.sum_congr rfl
   intro j _
   simp only [modalCenteredTangent, PiLp.toLp_apply, norm_mul, Complex.norm_real,
-    Complex.norm_I, mul_one, mul_pow, sq_abs, Complex.sq_norm]
+    Complex.norm_I, mul_one, mul_pow, Real.norm_eq_abs, sq_abs, Complex.sq_norm]
   ring
 
 private theorem centered_tangent_orthogonal (a : ι → ℂ) (ω : ι → ℝ)
@@ -69,8 +69,9 @@ private theorem centered_tangent_orthogonal (a : ι → ℂ) (ω : ι → ℝ)
   have hs : ∑ j, normSq (a j) * (ω j - μ) = 0 := by
     simp_rw [mul_sub]
     rw [Finset.sum_sub_distrib, ← Finset.sum_mul, hn, one_mul]
-    rfl
-  rw [PiLp.inner_apply]
+    simp [μ, mean]
+  simp only [PiLp.inner_apply, RCLike.inner_apply', modalHilbertState, modalCenteredTangent,
+    PiLp.toLp_apply]
   change (∑ j, star (a j) * (((ω j - μ : ℝ) : ℂ) * I * a j)) = 0
   calc
     _ = ∑ j, ((normSq (a j) * (ω j - μ) : ℝ) : ℂ) * I := by
@@ -94,7 +95,7 @@ theorem native_phase_fubiniStudy_variance (a : ι → ℂ) (ω : ι → ℝ)
   have hv := centered_tangent_norm_sq a ω
   have hzv := centered_tangent_orthogonal a ω hn
   rw [TauCeti.fubiniStudyHermitian_apply, hz, hz4, hzv, mul_zero, sub_zero,
-    inner_self_eq_norm_sq_to_K, hv, mul_one]
+    inner_self_eq_norm_sq_to_K, ← Complex.ofReal_pow, hv, mul_one]
   simp only [Complex.ofReal_one, one_mul, ← Complex.ofReal_div, Complex.ofReal_re]
   field_simp [Real.pi_ne_zero]
 
