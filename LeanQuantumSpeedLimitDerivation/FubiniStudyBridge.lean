@@ -66,16 +66,6 @@ theorem modal_interpolation_native_tick (h : ℝ) (K : ι → ℝ) (a : ι → �
 def modalCenteredTangent (a : ι → ℂ) (ω : ι → ℝ) : EuclideanSpace ℂ ι :=
   WithLp.toLp 2 (fun j => ((ω j - mean (fun k => normSq (a k)) ω : ℝ) : ℂ) * I * a j)
 
-private theorem centered_tangent_add_radial (a : ι → ℂ) (ω : ι → ℝ) :
-    modalPhaseTangent a ω = modalCenteredTangent a ω +
-      ((mean (fun k => normSq (a k)) ω : ℂ) * I) • modalHilbertState a := by
-  apply PiLp.ext
-  intro j
-  change (ω j : ℂ) * I * a j = _
-  simp only [modalCenteredTangent, modalHilbertState, PiLp.add_apply, PiLp.smul_apply,
-    PiLp.toLp_apply, smul_eq_mul, Complex.ofReal_sub]
-  ring
-
 private theorem modal_state_norm_sq (a : ι → ℂ) (hn : ∑ j, normSq (a j) = 1) :
     ‖modalHilbertState a‖ ^ 2 = 1 := by
   rw [EuclideanSpace.norm_sq_eq]
@@ -90,24 +80,34 @@ private theorem centered_tangent_norm_sq (a : ι → ℂ) (ω : ι → ℝ) :
     Complex.norm_I, mul_one, mul_pow, Real.norm_eq_abs, sq_abs, Complex.sq_norm]
   ring
 
-private theorem centered_tangent_orthogonal (a : ι → ℂ) (ω : ι → ℝ)
-    (hn : ∑ j, normSq (a j) = 1) :
-    ⟪modalHilbertState a, modalCenteredTangent a ω⟫_ℂ = 0 := by
-  let μ := mean (fun k => normSq (a k)) ω
-  have hs : ∑ j, normSq (a j) * (ω j - μ) = 0 := by
-    simp_rw [mul_sub]
-    rw [Finset.sum_sub_distrib, ← Finset.sum_mul, hn, one_mul]
-    simp [μ, mean]
-  simp only [PiLp.inner_apply, RCLike.inner_apply', modalHilbertState, modalCenteredTangent,
-    PiLp.toLp_apply]
-  change (∑ j, star (a j) * (((ω j - μ : ℝ) : ℂ) * I * a j)) = 0
+/-- The native modal generator's longitudinal coefficient is its weighted mean frequency. -/
+private theorem modal_phase_inner_mean (a : ι → ℂ) (ω : ι → ℝ) :
+    ⟪modalHilbertState a, modalPhaseTangent a ω⟫_ℂ =
+      (mean (fun j => normSq (a j)) ω : ℂ) * I := by
+  simp only [PiLp.inner_apply, RCLike.inner_apply', modalHilbertState, modalPhaseTangent]
+  change (∑ j, star (a j) * ((ω j : ℂ) * I * a j)) = _
   calc
-    _ = ∑ j, ((normSq (a j) * (ω j - μ) : ℝ) : ℂ) * I := by
+    _ = ∑ j, ((normSq (a j) * ω j : ℝ) : ℂ) * I := by
       apply Finset.sum_congr rfl
       intro j _
-      apply Complex.ext <;>
-        simp [Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.normSq_apply] <;> ring
-    _ = 0 := by rw [← Finset.sum_mul, ← Complex.ofReal_sum, hs, Complex.ofReal_zero, zero_mul]
+      rw [show star (a j) * ((ω j : ℂ) * I * a j) =
+        (star (a j) * a j) * (ω j : ℂ) * I by ring,
+        Complex.star_def, ← Complex.normSq_eq_conj_mul_self, Complex.ofReal_mul]
+    _ = _ := by rw [← Finset.sum_mul, ← Complex.ofReal_sum, mean]
+
+/-- On a normalized state, Mathlib's orthogonal complement projection is exactly
+the native mean-centered phase tangent. There is no additional evolution. -/
+theorem modal_phase_projection (a : ι → ℂ) (ω : ι → ℝ)
+    (hn : ∑ j, normSq (a j) = 1) :
+    (ℂ ∙ modalHilbertState a)ᗮ.starProjection (modalPhaseTangent a ω) =
+      modalCenteredTangent a ω := by
+  rw [Submodule.starProjection_orthogonal_val, Submodule.starProjection_singleton,
+    modal_state_norm_sq a hn, RCLike.ofReal_one, div_one, modal_phase_inner_mean]
+  apply PiLp.ext
+  intro j
+  simp only [modalPhaseTangent, modalCenteredTangent, modalHilbertState, PiLp.sub_apply,
+    PiLp.smul_apply, smul_eq_mul, Complex.ofReal_sub]
+  ring
 
 /-- The actual native phase generator has Fubini–Study squared speed equal to the native
 frequency variance divided by the independent library's factor π. -/
@@ -115,20 +115,10 @@ theorem native_phase_fubiniStudy_variance (a : ι → ℂ) (ω : ι → ℝ)
     (hn : ∑ j, normSq (a j) = 1) :
     Real.pi * (TauCeti.fubiniStudyHermitian ℂ (modalHilbertState a)
       (modalPhaseTangent a ω) (modalPhaseTangent a ω)).re = variance (fun j => normSq (a j)) ω := by
-  rw [centered_tangent_add_radial, TauCeti.fubiniStudyHermitian_apply_add_smul_add_smul]
-  have hz := modal_state_norm_sq a hn
-  have hz4 : ‖modalHilbertState a‖ ^ 4 = 1 := by
-    rw [show ‖modalHilbertState a‖ ^ 4 = (‖modalHilbertState a‖ ^ 2)^2 by ring, hz]
-    norm_num
-  have hv := centered_tangent_norm_sq a ω
-  have hzv := centered_tangent_orthogonal a ω hn
-  have hi : ⟪modalCenteredTangent a ω, modalCenteredTangent a ω⟫_ℂ =
-      ((variance (fun j => normSq (a j)) ω : ℝ) : ℂ) := by
-    rw [← inner_self_ofReal_re, ← norm_sq_eq_re_inner, hv] <;> rfl
-  rw [TauCeti.fubiniStudyHermitian_apply, hz, hz4, hzv, mul_zero, sub_zero, hi, mul_one]
-  change Real.pi * ((1 : ℂ) * (variance (fun j => normSq (a j)) ω : ℂ) /
-    (Real.pi : ℂ)).re = _
-  rw [one_mul, ← Complex.ofReal_div, Complex.ofReal_re]
+  rw [TauCeti.fubiniStudyHermitian_apply_self, modal_phase_projection a ω hn,
+    centered_tangent_norm_sq, modal_state_norm_sq a hn]
+  change Real.pi * (variance (fun j => normSq (a j)) ω / (Real.pi * 1)) = _
+  rw [mul_one]
   field_simp [Real.pi_ne_zero]
 
 /-- The existing exact tick overlap obeys a projective speed bound expressed with the imported
