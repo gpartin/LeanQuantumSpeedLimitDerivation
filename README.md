@@ -96,3 +96,14 @@ For its conventional formulation and historical attribution, see Sebastian
 Deffner and Steve Campbell, [Quantum speed limits: from Heisenberg’s uncertainty principle to optimal quantum control](https://doi.org/10.1088/1751-8121/aa86c6).
 
 > [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
+
+### Independent projective metric endpoint
+
+`LeanQuantumSpeedLimitDerivation.FubiniStudyBridge` connects the native centered
+phase generator to Tau Ceti's independently defined `fubiniStudyHermitian`, pinned at
+`8da081f38942c3b2b4930ac863f772106d6ef9d8`. With that library's normalization,
+π times the real metric value equals the native phase-frequency variance. The existing
+native packet angle bound is consequently expressed in the external metric; the period-four
+balanced extremal packet remains the exact equality witness. This is a projective metric
+comparison for the admitted finite periodic free-wave preparation and stable tick band, not
+an identification with another tight-binding model or an arbitrary nonlinear speed limit.

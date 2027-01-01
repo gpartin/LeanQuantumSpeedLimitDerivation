@@ -41,3 +41,7 @@ run_cmd do
 #print axioms C19SpeedLimit.mandelstam_tamm_survival
 #print axioms C19SpeedLimit.fixed_tick_pair_zero_iff
 #print axioms C19SpeedLimit.reduced_fraction_ticks
+
+#print axioms C19SpeedLimit.native_phase_fubiniStudy_variance
+#print axioms C19SpeedLimit.native_packet_fubiniStudy_angle
+#print axioms C19SpeedLimit.four_tick_fubiniStudy_witness
