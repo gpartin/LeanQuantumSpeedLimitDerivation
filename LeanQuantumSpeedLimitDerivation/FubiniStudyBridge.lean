@@ -102,7 +102,7 @@ theorem modal_phase_projection (a : ι → ℂ) (ω : ι → ℝ)
     (ℂ ∙ modalHilbertState a)ᗮ.starProjection (modalPhaseTangent a ω) =
       modalCenteredTangent a ω := by
   rw [Submodule.starProjection_orthogonal_val, Submodule.starProjection_singleton,
-    modal_state_norm_sq a hn, Complex.ofReal_one, div_one, modal_phase_inner_mean]
+    modal_state_norm_sq a hn, RCLike.ofReal_one, div_one, modal_phase_inner_mean]
   apply PiLp.ext
   intro j
   simp only [modalPhaseTangent, modalCenteredTangent, modalHilbertState, PiLp.sub_apply,
@@ -116,7 +116,9 @@ theorem native_phase_fubiniStudy_variance (a : ι → ℂ) (ω : ι → ℝ)
     Real.pi * (TauCeti.fubiniStudyHermitian ℂ (modalHilbertState a)
       (modalPhaseTangent a ω) (modalPhaseTangent a ω)).re = variance (fun j => normSq (a j)) ω := by
   rw [TauCeti.fubiniStudyHermitian_apply_self, modal_phase_projection a ω hn,
-    centered_tangent_norm_sq, modal_state_norm_sq a hn, Complex.ofReal_re, mul_one]
+    centered_tangent_norm_sq, modal_state_norm_sq a hn]
+  change Real.pi * (variance (fun j => normSq (a j)) ω / (Real.pi * 1)) = _
+  rw [mul_one]
   field_simp [Real.pi_ne_zero]
 
 /-- The existing exact tick overlap obeys a projective speed bound expressed with the imported
