@@ -1,3 +1,5 @@
 module
 
 public import LeanQuantumSpeedLimitDerivation.Resonance
+
+public import LeanQuantumSpeedLimitDerivation.FubiniStudyBridge
