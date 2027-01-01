@@ -45,3 +45,6 @@ run_cmd do
 #print axioms C19SpeedLimit.native_phase_fubiniStudy_variance
 #print axioms C19SpeedLimit.native_packet_fubiniStudy_angle
 #print axioms C19SpeedLimit.four_tick_fubiniStudy_witness
+
+#print axioms C19SpeedLimit.modal_interpolation_tangent
+#print axioms C19SpeedLimit.modal_interpolation_native_tick
