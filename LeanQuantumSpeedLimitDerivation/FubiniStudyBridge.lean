@@ -94,9 +94,13 @@ theorem native_phase_fubiniStudy_variance (a : ι → ℂ) (ω : ι → ℝ)
     norm_num
   have hv := centered_tangent_norm_sq a ω
   have hzv := centered_tangent_orthogonal a ω hn
-  rw [TauCeti.fubiniStudyHermitian_apply, hz, hz4, hzv, mul_zero, sub_zero,
-    inner_self_eq_norm_sq_to_K, ← Complex.ofReal_pow, hv, mul_one]
-  simp only [Complex.ofReal_one, one_mul, ← Complex.ofReal_div, Complex.ofReal_re]
+  have hi : ⟪modalCenteredTangent a ω, modalCenteredTangent a ω⟫_ℂ =
+      ((variance (fun j => normSq (a j)) ω : ℝ) : ℂ) := by
+    rw [← inner_self_ofReal_re, ← norm_sq_eq_re_inner, hv] <;> rfl
+  rw [TauCeti.fubiniStudyHermitian_apply, hz, hz4, hzv, mul_zero, sub_zero, hi, mul_one]
+  change Real.pi * ((1 : ℂ) * (variance (fun j => normSq (a j)) ω : ℂ) /
+    (Real.pi : ℂ)).re = _
+  rw [one_mul, ← Complex.ofReal_div, Complex.ofReal_re]
   field_simp [Real.pi_ne_zero]
 
 /-- The existing exact tick overlap obeys a projective speed bound expressed with the imported
